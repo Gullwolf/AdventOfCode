@@ -1,6 +1,10 @@
-//
-// Created by George on 01/12/2026.
-//
+/**
+ * Created by George on 01/12/2026.
+ * 172 1
+ * 869 1
+ * 961 2
+ * 143638748
+ */
 #include <iostream>
 #include <vector>
 #include <fstream>
