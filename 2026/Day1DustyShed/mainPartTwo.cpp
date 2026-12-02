@@ -24,7 +24,7 @@ int main() {
     std::set<int> inputSet(inputs.begin(), inputs.end());
     inputMap.insert(inputMap.begin(), inputMap.end());
 
-    for (int e : inputs) {
+    for (int e: inputs) {
         inputMap[e] = inputMap[e] + 1;
     }
 
@@ -32,30 +32,23 @@ int main() {
         inputMap.begin()->first,
         inputMap.begin()->second
     };
-
     auto it = std::next(inputMap.begin());
-
     std::pair<int, int> two = {it->first, it->second};
-
     ++it;
-
     std::pair<int, int> three = {it->first, it->second};
-
     ++it;
 
     for (; it != inputMap.end(); ++it) {
-        const auto& m = *it;
+        const auto &m = *it;
 
         if (m.second < one.second) {
             three = two;
             two = one;
             one = {m.first, m.second};
-        }
-        else if (m.second < two.second) {
+        } else if (m.second < two.second) {
             three = two;
             two = {m.first, m.second};
-        }
-        else if (m.second < three.second) {
+        } else if (m.second < three.second) {
             three = {m.first, m.second};
         }
     }
@@ -68,4 +61,3 @@ int main() {
 
     return 0;
 }
-
