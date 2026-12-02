@@ -11,12 +11,12 @@
 #include <map>
 #include <set>
 
-int main() {
+int main(){
     std::ifstream input("./input.txt");
     std::vector<int> inputs;
     std::map<int, int> inputMap;
     int i;
-    while (input >> i) {
+    while (input >> i){
         inputs.push_back(i);
     }
     input.close();
@@ -24,31 +24,31 @@ int main() {
     std::set<int> inputSet(inputs.begin(), inputs.end());
     inputMap.insert(inputMap.begin(), inputMap.end());
 
-    for (int e: inputs) {
+    for (int e: inputs){
         inputMap[e] = inputMap[e] + 1;
     }
 
     std::pair<int, int> one = {
-        inputMap.begin()->first,
-        inputMap.begin()->second
-    };
+                inputMap.begin()->first,
+                inputMap.begin()->second
+            };
     auto it = std::next(inputMap.begin());
     std::pair<int, int> two = {it->first, it->second};
     ++it;
     std::pair<int, int> three = {it->first, it->second};
     ++it;
 
-    for (; it != inputMap.end(); ++it) {
+    for (; it != inputMap.end(); ++it){
         const auto &m = *it;
 
-        if (m.second < one.second) {
+        if (m.second < one.second){
             three = two;
             two = one;
             one = {m.first, m.second};
-        } else if (m.second < two.second) {
+        } else if (m.second < two.second){
             three = two;
             two = {m.first, m.second};
-        } else if (m.second < three.second) {
+        } else if (m.second < three.second){
             three = {m.first, m.second};
         }
     }
