@@ -3,4 +3,5 @@ project(Day2FulminatingFarmland)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(Day2FulminatingFarmland partOne.cpp)
+add_executable(Day2FulminatingFarmland partOne.cpp
+        partTwo.cpp)
